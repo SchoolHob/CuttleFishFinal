@@ -14,12 +14,12 @@ public class Grid extends Rectangle {
     private int cellsize;
     private GridStyle gridStyle;
 
-    public Grid(int rows, int collumns, int cellSize, Vector3 position) {
+    public Grid(int rows, int columns, int cellSize, Vector3 position) {
         this.cellsize = cellSize;
         this.rows = rows;
-        this.cols = collumns;
+        this.cols = columns;
 
-        Vector2 size = new Vector2(collumns*cellSize, rows*cellSize);
+        Vector2 size = new Vector2(columns*cellSize, rows*cellSize);
         super(position, size);
 
         this.gridStyle = DEFAULT_STYLE;
@@ -36,11 +36,11 @@ public class Grid extends Rectangle {
             for (int c = 0; c < cols; c++) {
                 g.setColor((r + c) % 2 == 0 ? gridStyle.getFill() : gridStyle.getSecondaryFill());
                 if (gridStyle.cellsHaveOutlines()) {
-                    g.fillRect(r * cellsize + getPosition().intx(), c * cellsize + getPosition().inty(), cellsize, cellsize);
+                    g.fillRect(c * cellsize + getPosition().intx(), r * cellsize + getPosition().inty(), cellsize, cellsize);
                     gridStyle.outline(g);
-                    g.drawRect(r * cellsize + getPosition().intx(), c * cellsize + getPosition().inty(), cellsize, cellsize);
+                    g.drawRect(c * cellsize + getPosition().intx(), r * cellsize + getPosition().inty(), cellsize, cellsize);
                 } else {
-                    g.fillRect(r * cellsize + getPosition().intx(), c * cellsize + getPosition().inty(), cellsize, cellsize);
+                    g.fillRect(c * cellsize + getPosition().intx(), r * cellsize + getPosition().inty(), cellsize, cellsize);
                 }
             }
         }

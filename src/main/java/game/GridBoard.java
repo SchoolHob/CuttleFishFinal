@@ -44,7 +44,7 @@ public abstract class GridBoard implements Drawable, Clickable {
     }
 
     public void reset() {
-        pieces = new OwnedPiece[rows][cols];
+        pieces = new OwnedPiece[cols][rows];
         pieceInHand = null;
     }
 
@@ -54,8 +54,8 @@ public abstract class GridBoard implements Drawable, Clickable {
 
     public void draw(Graphics g){
         grid.draw(g);
-        for(int i = 0; i < rows; i++){
-            for(int j = 0; j < cols; j++){
+        for(int i = 0; i < cols; i++){
+            for(int j = 0; j < rows; j++){
                 if (pieces[i][j] != null){
                     Vector2 offset = new Vector2(6, 6);
                     pieces[i][j].setDrawPosition(new Vector2(i*size, j*size).add(Vector2.at(position.x, position.y)).add(offset)).draw(g);
@@ -97,29 +97,6 @@ public abstract class GridBoard implements Drawable, Clickable {
         pieceInHand = placePiece(pieceInHand, x, y);
         pieceInHandPos = new IntVector2(x, y);
     }
-//
-//    public void onClick(float mouseX, float mouseY) {
-//        int x = (int) ((mouseX - position.x) / size);
-//        int y = (int) ((mouseY - position.y) / size);
-//
-//        if (x < 0 || x >= cols || y < 0 || y >= rows) {
-//            return;
-//        }
-//
-//        if (pieceInHand != null) { // Piece IS in hand
-//            if (pieceInHand.canMove(pieceInHandPos.x - x, pieceInHandPos.y - y)
-//                    && pieces[x][y] == null) { // This means pieces can not move onto other pieces (only onto empty squares), this will need to be changed for capturing
-//                placePieceWithHand(x, y);
-//            } else {
-//                placePiece(pieceInHand, pieceInHandPos.x, pieceInHandPos.y);
-//                pieceInHand = null;
-//            }
-//        } else if (pieces[x][y] != null) {
-//            pickUpPiece(x, y);
-//
-//        }
-
-//    }
 
     public void onClick(float mouseX, float mouseY){
         int x = (int) Math.floor((mouseX - position.x) / size);
