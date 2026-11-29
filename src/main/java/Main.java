@@ -1,8 +1,9 @@
 
 
+import apps.Menu;
+import apps.checkers.Checkers;
 import apps.Launcher;
-import apps.mancala.Mancala;
-import apps.othello.Othello;
+import apps.connectfour.ConnectFour;
 
 import java.util.logging.Logger;
 
@@ -15,8 +16,6 @@ public class Main {
                 "[%4$s] %5$s%n"
         );
 
-        Launcher.launchGame(new Othello());
-        //Launcher.launchGame(new Mancala());
-        //Launcher.launchGame(new Checkers());
+        Launcher.launchGame(new Menu());
     }
 }

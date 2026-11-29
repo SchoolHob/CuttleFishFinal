@@ -15,8 +15,8 @@ public abstract class GridBoard implements Drawable, Clickable {
     protected Vector2 position;
     protected int rows, cols;
     protected Grid grid;
-    protected Piece[][] pieces;
-    protected Piece pieceInHand;
+    protected OwnedPiece[][] pieces;
+    protected OwnedPiece pieceInHand;
     protected IntVector2 pieceInHandPos;
 
 
@@ -40,7 +40,7 @@ public abstract class GridBoard implements Drawable, Clickable {
     }
 
     public void reset() {
-        pieces = new Piece[rows][cols];
+        pieces = new OwnedPiece[cols][rows];
         pieceInHand = null;
     }
 
@@ -63,8 +63,8 @@ public abstract class GridBoard implements Drawable, Clickable {
 
     public void draw(Graphics g){
         grid.draw(g);
-        for(int i = 0; i < rows; i++){
-            for(int j = 0; j < cols; j++){
+        for(int i = 0; i < cols; i++){
+            for(int j = 0; j < rows; j++){
                 if (pieces[i][j] != null){
                     Vector2 offset = new Vector2(6, 6); // MAGIC NUMBER this needs to be replaced with a piece size calculation
                     pieces[i][j].setDrawPosition(grid.getCellPosition(i, j).add(offset)).draw(g);
@@ -82,17 +82,17 @@ public abstract class GridBoard implements Drawable, Clickable {
         // ^^^ Grid already draws this ^^^
     }
 
-    public Piece placePiece(Piece newPiece, int x, int y) {
-        Piece potentialReplacedPiece = getPiece(x, y);
+    public OwnedPiece placePiece(OwnedPiece newPiece, int x, int y) {
+        OwnedPiece potentialReplacedPiece = getPiece(x, y);
         pieces[x][y] = newPiece; // overwrite piece
         return potentialReplacedPiece;
     }
 
-    public Piece getPiece(int x, int y) {
+    public OwnedPiece getPiece(int x, int y) {
         return pieces[x][y];
     }
-    public Piece removePiece(int x, int y) {
-        Piece piece = getPiece(x, y);
+    public OwnedPiece removePiece(int x, int y) {
+        OwnedPiece piece = getPiece(x, y);
         pieces[x][y] = null;
         return piece;
     }
@@ -107,35 +107,6 @@ public abstract class GridBoard implements Drawable, Clickable {
         pieceInHand = placePiece(pieceInHand, x, y);
         pieceInHandPos = new IntVector2(x, y);
     }
-
-    public Piece setPieceInHand(Piece piece) {
-        Piece oldPiece = pieceInHand;
-        pieceInHand = piece;
-        return oldPiece;
-    }
-//
-//    public void onClick(float mouseX, float mouseY) {
-//        int x = (int) ((mouseX - position.x) / size);
-//        int y = (int) ((mouseY - position.y) / size);
-//
-//        if (x < 0 || x >= cols || y < 0 || y >= rows) {
-//            return;
-//        }
-//
-//        if (pieceInHand != null) { // Piece IS in hand
-//            if (pieceInHand.canMove(pieceInHandPos.x - x, pieceInHandPos.y - y)
-//                    && pieces[x][y] == null) { // This means pieces can not move onto other pieces (only onto empty squares), this will need to be changed for capturing
-//                placePieceWithHand(x, y);
-//            } else {
-//                placePiece(pieceInHand, pieceInHandPos.x, pieceInHandPos.y);
-//                pieceInHand = null;
-//            }
-//        } else if (pieces[x][y] != null) {
-//            pickUpPiece(x, y);
-//
-//        }
-
-//    }
 
     public void onClick(float mouseX, float mouseY){
         int gap = grid.getCellSizeWithGap();
