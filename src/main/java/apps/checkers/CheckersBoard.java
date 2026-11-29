@@ -29,7 +29,7 @@ public class CheckersBoard extends GridBoard {
     //Control game logic
     @Override
     protected void onTileClicked(int x, int y) {
-        //Make sure game is over
+        //Make sure game is not over
         if (isGameOver()) {
             return;
         }
@@ -188,9 +188,6 @@ public class CheckersBoard extends GridBoard {
         CheckersPiece middle = getPieceAt((fromX + toX) / 2, (fromY + toY) / 2);
         return middle != null && middle.getOwner() != piece.getOwner();
     }
-
-
-
 
 
     //Check whether a given location is a valid spot on the board
