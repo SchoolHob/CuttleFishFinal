@@ -1,6 +1,7 @@
 package game;
 
 import Styles.Style;
+import input.Clickable;
 import input.MouseHandler;
 import primitive.Drawable;
 import vector.IntVector2;
@@ -39,6 +40,9 @@ public class GamePanel extends JPanel {
 
     public void include(Drawable drawable) {
         drawables.add(drawable);
+        if (drawable instanceof Clickable clickable) {
+            MouseHandler.getInstance().addClickable(this, clickable);
+        }
     }
     public void include(Drawable ... drawables) {
         for (Drawable drawable : drawables) {
@@ -52,6 +56,9 @@ public class GamePanel extends JPanel {
 
     public void remove(Drawable drawable) {
         drawables.remove(drawable);
+        if (drawable instanceof Clickable clickable) {
+            MouseHandler.getInstance().removeClickable(this, clickable);
+        }
     }
 
     public List<Drawable> drawablesList() {return drawables;}

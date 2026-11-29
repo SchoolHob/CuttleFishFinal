@@ -5,7 +5,7 @@ import game.GridBoard;
 import game.IGame;
 import game.OwnedPiece;
 import game.Player;
-import vector.Vector3;
+import vector.Vector2;
 
 import java.awt.*;
 
@@ -30,12 +30,12 @@ public class ConnectFourBoard extends GridBoard {
     private boolean isDraw = false;
 
 
-    public ConnectFourBoard(IGame game, int rows, int cols, Vector3 position, int size, GridStyle gridStyle) {
+    public ConnectFourBoard(IGame game, int rows, int cols, Vector2 position, int size, GridStyle gridStyle) {
         super(rows, cols, position, size, gridStyle);
         this.gameState = game;
     }
 
-    public ConnectFourBoard(IGame game, Vector3 position, int size, GridStyle gridStyle) {
+    public ConnectFourBoard(IGame game, Vector2 position, int size, GridStyle gridStyle) {
         this(game, DEFAULT_ROWS, DEFAULT_COLS, position, size, gridStyle);
     }
 
@@ -117,7 +117,7 @@ public class ConnectFourBoard extends GridBoard {
 
     private OwnedPiece makeDisc(Player owner) {
         // size - 12 matches the 6 px offset GridBoard uses to draw pieces, so discs sit centred in the holes
-        return new OwnedPiece(size - 12, owner.getStyle(), owner);
+        return new OwnedPiece(getCellSize() - 12, owner.getStyle(), owner);
     }
 
     private boolean isOnBoard(int x, int y) {
@@ -133,14 +133,13 @@ public class ConnectFourBoard extends GridBoard {
     public void draw(Graphics g) {
         super.draw(g);   // grid + discs + disc in hand
 
-        int holeSize = size - 12;   // same size as a disc
+        int holeSize = getCellSize() - 12;   // same size as a disc
         g.setColor(HOLE);
         for (int x = 0; x < cols; x++) {
             for (int y = 0; y < rows; y++) {
                 if (getPiece(x, y) == null) {
-                    g.fillOval(position.intx() + x * size + 6,
-                            position.inty() + y * size + 6,
-                            holeSize, holeSize);
+                    Vector2 cell = grid.getCellPosition(x, y);
+                    g.fillOval(cell.intX() + 6, cell.intY() + 6, holeSize, holeSize);
                 }
             }
         }

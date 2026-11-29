@@ -33,7 +33,7 @@ public class Checkers implements IApp, IGame {
         Text title = new Text("Checkers", new Vector2(345, 100), 25, CHECKERS_STYLE.getOutline());
 
         board = new CheckersBoard( this,
-                new Vector3(250, 150),
+                new Vector2(250, 150),
                 35,
                 GridStyle.builder()
                         .fill(new Color(225, 50, 50))

@@ -6,7 +6,6 @@ import apps.connectfour.ConnectFour;
 import apps.mancala.Mancala;
 import game.GamePanel;
 import input.Clickable;
-import input.MouseHandler;
 import primitive.Drawable;
 import primitive.Rectangle;
 import primitive.Text;
@@ -59,7 +58,6 @@ public class Menu implements IApp, Drawable, Clickable {
         }
 
         gamePanel.include(title, this);              // the menu draws itself
-        MouseHandler.getInstance().addClickable(this);
     }
 
     @Override

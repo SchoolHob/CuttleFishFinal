@@ -41,7 +41,7 @@ public class ConnectFour implements IApp, IGame {
         Text title = new Text("Connect 4", new Vector2(345, 100), 25, CONNECT_FOUR_STYLE.getOutline());
 
         board = new ConnectFourBoard(this,
-                new Vector3(250, 150),
+                new Vector2(250, 150),
                 35,
                 GridStyle.builder()
                         .fill(new Color(40, 40, 200))

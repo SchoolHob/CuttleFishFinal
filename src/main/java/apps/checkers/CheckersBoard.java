@@ -6,7 +6,7 @@ import game.IGame;
 import game.Player;
 import input.MouseHandler;
 import primitive.Grid;
-import vector.Vector3;
+import vector.Vector2;
 
 import java.util.List;
 
@@ -17,12 +17,12 @@ public class CheckersBoard extends GridBoard {
     private Player winner;
     private boolean jumpAvailable = false;
 
-    public CheckersBoard(IGame game, int rows, int cols, Vector3 position, int size, GridStyle gridStyle) {
+    public CheckersBoard(IGame game, int rows, int cols, Vector2 position, int size, GridStyle gridStyle) {
         super(rows, cols, position, size, gridStyle);
         this.gameState = game;
     }
 
-    public CheckersBoard(IGame game, Vector3 position, int size, GridStyle gridStyle) {
+    public CheckersBoard(IGame game, Vector2 position, int size, GridStyle gridStyle) {
         this(game, DEFAULT_ROWS_COLS.x, DEFAULT_ROWS_COLS.y, position, size, gridStyle);
     }
 

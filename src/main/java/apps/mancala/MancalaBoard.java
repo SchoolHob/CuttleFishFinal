@@ -50,7 +50,6 @@ public class MancalaBoard implements Drawable, Clickable {
         this.nextPitIndex = -1;
 
 
-        MouseHandler.getInstance().addClickable(this);
     }
 
     public void placePiece(Piece piece, int index) {

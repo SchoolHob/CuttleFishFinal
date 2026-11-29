@@ -28,7 +28,6 @@ public abstract class GridBoard implements Drawable, Clickable {
         grid = new Grid(rows, cols, cellSize, position, gridStyle);
         reset();
 
-        MouseHandler.getInstance().addClickable(this);
     }
 
     public GridBoard(Vector2 position, int cellSize, GridStyle gridStyle) {

@@ -14,17 +14,17 @@ public class Grid implements Drawable {
     private Vector2 position;
     private GridStyle gridStyle;
 
-    public Grid(int rows, int collumns, int cellSize, Vector2 position, GridStyle gridStyle) {
+    public Grid(int rows, int columns, int cellSize, Vector2 position, GridStyle gridStyle) {
         this.gridStyle = gridStyle;
 
         this.cellsize = cellSize;
         this.rows = rows;
-        this.cols = collumns;
+        this.cols = columns;
         this.position = position;
     }
 
-    public Grid(int rows, int collumns, int cellSize, Vector2 position) {
-        this(rows, collumns, cellSize, position, DEFAULT_STYLE);
+    public Grid(int rows, int columns, int cellSize, Vector2 position) {
+        this(rows, columns, cellSize, position, DEFAULT_STYLE);
     }
 
     public void setStyle(GridStyle gridStyle) {
@@ -66,7 +66,7 @@ public class Grid implements Drawable {
 
         for (int r = 0; r < rows; r++) {
             for (int c = 0; c < cols; c++) {
-                Vector2 cellPosition = getCellPosition(r, c);
+                Vector2 cellPosition = getCellPosition(c, r);
                 int x = cellPosition.intX();
                 int y = cellPosition.intY();
 
