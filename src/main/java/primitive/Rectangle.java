@@ -56,6 +56,11 @@ public class Rectangle implements Drawable { // extends MovingObject {  private 
         position = position.add(v);
     }
 
+    public boolean contains(double x, double y) {
+        return x >= position.x && x < position.x + size.x
+                && y >= position.y && y < position.y + size.y;
+    }
+
     @Override
     public void draw(Graphics g) {
 
