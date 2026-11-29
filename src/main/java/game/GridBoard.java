@@ -7,14 +7,12 @@ import primitive.Drawable;
 import primitive.Grid;
 import vector.IntVector2;
 import vector.Vector2;
-import vector.Vector3;
 
 import java.awt.*;
 
 public abstract class GridBoard implements Drawable, Clickable {
     protected static final IntVector2 DEFAULT_ROWS_COLS = new IntVector2(8, 8);
-    protected Vector3 position;
-    protected int size;
+    protected Vector2 position;
     protected int rows, cols;
     protected Grid grid;
     protected Piece[][] pieces;
@@ -22,25 +20,23 @@ public abstract class GridBoard implements Drawable, Clickable {
     protected IntVector2 pieceInHandPos;
 
 
-    public GridBoard(int rows, int cols, Vector3 position, int size, GridStyle gridStyle) {
+    public GridBoard(int rows, int cols, Vector2 position, int cellSize, GridStyle gridStyle) {
         this.position = position;
-        this.size = size;
         this.rows = rows;
         this.cols = cols;
 
-        grid = new Grid(rows, cols, size, position);
-        grid.setStyle(gridStyle);
+        grid = new Grid(rows, cols, cellSize, position, gridStyle);
         reset();
 
         MouseHandler.getInstance().addClickable(this);
     }
 
-    public GridBoard(Vector3 position, int size, GridStyle gridStyle) {
-        this(DEFAULT_ROWS_COLS.x, DEFAULT_ROWS_COLS.y, position, size, gridStyle);
+    public GridBoard(Vector2 position, int cellSize, GridStyle gridStyle) {
+        this(DEFAULT_ROWS_COLS.x, DEFAULT_ROWS_COLS.y, position, cellSize, gridStyle);
     }
 
-    public GridBoard(Vector3 position, int size) {
-        this(position, size, GridStyle.builder().build());
+    public GridBoard(Vector2 position, int cellSize) {
+        this(position,cellSize, GridStyle.builder().build());
     }
 
     public void reset() {
@@ -52,13 +48,26 @@ public abstract class GridBoard implements Drawable, Clickable {
         grid.setStyle(gridStyle);
     }
 
+
+    public Vector2 getBoardSize() {
+        return grid.getSize();
+    }
+    public int getCellSize() {
+        return grid.getCellSize();
+    }
+
+    public void setPosition(Vector2 position) {
+        this.position = position;
+        grid.setPosition(position);
+    }
+
     public void draw(Graphics g){
         grid.draw(g);
         for(int i = 0; i < rows; i++){
             for(int j = 0; j < cols; j++){
                 if (pieces[i][j] != null){
-                    Vector2 offset = new Vector2(6, 6);
-                    pieces[i][j].setDrawPosition(new Vector2(i*size, j*size).add(Vector2.at(position.x, position.y)).add(offset)).draw(g);
+                    Vector2 offset = new Vector2(6, 6); // MAGIC NUMBER this needs to be replaced with a piece size calculation
+                    pieces[i][j].setDrawPosition(grid.getCellPosition(i, j).add(offset)).draw(g);
                 }
 
             }
@@ -92,10 +101,17 @@ public abstract class GridBoard implements Drawable, Clickable {
         pieceInHand = removePiece(x, y);
         pieceInHandPos = new IntVector2(x, y);
     }
+
     public void placePieceWithHand(int x, int y) {
         //placePiece returns null if there is no piece on the square OR returns the piece on that square
         pieceInHand = placePiece(pieceInHand, x, y);
         pieceInHandPos = new IntVector2(x, y);
+    }
+
+    public Piece setPieceInHand(Piece piece) {
+        Piece oldPiece = pieceInHand;
+        pieceInHand = piece;
+        return oldPiece;
     }
 //
 //    public void onClick(float mouseX, float mouseY) {
@@ -122,10 +138,20 @@ public abstract class GridBoard implements Drawable, Clickable {
 //    }
 
     public void onClick(float mouseX, float mouseY){
-        int x = (int) Math.floor((mouseX - position.x) / size);
-        int y = (int) Math.floor((mouseY - position.y) / size);
+        int gap = grid.getCellSizeWithGap();
+        // mouse offset from the first cell (skips the padding inside the border)
+        float localX = mouseX - (float) position.x - grid.getCellGap();
+        float localY = mouseY - (float) position.y - grid.getCellGap();
+
+        int x = (int) Math.floor(localX / gap);
+        int y = (int) Math.floor(localY / gap);
 
         if (x < 0 || x >= cols || y < 0 || y >= rows) {
+            return;
+        }
+
+        // ignore clicks that land in the gap between cells
+        if (localX - x * gap >= getCellSize() || localY - y * gap >= getCellSize()) {
             return;
         }
 

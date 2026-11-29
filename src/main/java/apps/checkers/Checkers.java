@@ -20,35 +20,35 @@ public class Checkers implements IApp {
 
     private final GamePanel gamePanel = new GamePanel(600, 600, CHECKERS_STYLE);
 
-    private Board board;
+    //private Board board;
 
 
     public Checkers() {
         Text title = new Text("Checkers", new Vector2(345, 100), 25, CHECKERS_STYLE.getOutline());
 
-        board = new Board(
-                new Vector3(250, 150),
-                35,
-                GridStyle.builder()
-                        .fill(new Color(225, 50, 50))
-                        .secondaryFill(new Color(63, 39, 23))
-                        .outline(Color.BLACK)
-                        .build());
+//        board = new Board(
+//                new Vector3(250, 150),
+//                35,
+//                GridStyle.builder()
+//                        .fill(new Color(225, 50, 50))
+//                        .secondaryFill(new Color(63, 39, 23))
+//                        .outline(Color.BLACK)
+//                        .build());
 
         // Place pieces on board
         for (int r = 0; r < 8; r++) {
             for (int c = 0; c < 8; c++) {
                 if ((r + c) % 2 != 0) {
                     if (r < 3) {
-                        board.placePiece(new CheckerPiece(true), c, r);
+                        //board.placePiece(new CheckerPiece(true), c, r);
                     } else if (r >= 5) {
-                        board.placePiece(new CheckerPiece(false), c, r);
+                        //board.placePiece(new CheckerPiece(false), c, r);
                     }
                 }
             }
         }
 
-        gamePanel.include(board, title);
+        //gamePanel.include(board, title);
     }
 
     protected class CheckerPiece extends Piece {
