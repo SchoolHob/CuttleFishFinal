@@ -4,6 +4,7 @@ import Styles.Style;
 import apps.checkers.Checkers;
 import apps.connectfour.ConnectFour;
 import apps.mancala.Mancala;
+import apps.othello.Othello;
 import game.GamePanel;
 import input.Clickable;
 import primitive.Drawable;
@@ -35,8 +36,7 @@ public class Menu implements IApp, Drawable, Clickable {
             () -> Launcher.launchGame(new Checkers()),
             () -> Launcher.launchGame(new ConnectFour()),
             () -> Launcher.launchGame(new Mancala()),
-            //TODO: Replace with othello launcher when complete
-            () -> Launcher.launchGame(new ConnectFour())
+            () -> Launcher.launchGame(new Othello())
     };
     private final Rectangle[] buttons = new Rectangle[names.length];
     private final Text[] labels = new Text[names.length];

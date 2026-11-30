@@ -4,6 +4,7 @@ import apps.Menu;
 import apps.checkers.Checkers;
 import apps.Launcher;
 import apps.connectfour.ConnectFour;
+import apps.othello.Othello;
 
 import java.util.logging.Logger;
 

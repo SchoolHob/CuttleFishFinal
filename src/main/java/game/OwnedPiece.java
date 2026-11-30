@@ -4,7 +4,7 @@ import Styles.Style;
 
 public class OwnedPiece extends Piece{
 
-    private Player owner;
+    protected Player owner;
 
     public OwnedPiece(int size, Style style, Player owner) {
         super(size, style);

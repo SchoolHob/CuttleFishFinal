@@ -65,8 +65,8 @@ public abstract class GridBoard implements Drawable, Clickable {
         for(int i = 0; i < cols; i++){
             for(int j = 0; j < rows; j++){
                 if (pieces[i][j] != null){
-                    Vector2 offset = new Vector2(6, 6); // MAGIC NUMBER this needs to be replaced with a piece size calculation
-                    pieces[i][j].setDrawPosition(grid.getCellPosition(i, j).add(offset)).draw(g);
+                    Vector2 cellCenter = grid.getCellPosition(i, j).add(new Vector2(getCellSize() / 2.0, getCellSize() / 2.0));
+                    pieces[i][j].setDrawPosition(cellCenter.add(pieces[i][j].getCenterOffest())).draw(g);
                 }
 
             }

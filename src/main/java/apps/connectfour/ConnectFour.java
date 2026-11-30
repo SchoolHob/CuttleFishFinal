@@ -5,16 +5,15 @@ import Styles.Style;
 import apps.IApp;
 import apps.checkers.CheckersPiece;
 import game.GamePanel;
-import game.IGame;
 import game.Player;
+import game.TurnBasedGame;
 import primitive.Text;
 import vector.Vector2;
-import vector.Vector3;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class ConnectFour implements IApp, IGame {
+public class ConnectFour extends TurnBasedGame implements IApp {
     private static final Style RED = Style.builder()
             .fill(new Color(190, 32, 32))
             .outline(new Color(70, 9, 9))
@@ -30,13 +29,11 @@ public class ConnectFour implements IApp, IGame {
             .build();
 
     private ConnectFourBoard board;
-    private Player player1, player2;
-    private boolean isPlayerOneTurn;
 
     private final GamePanel gamePanel = new GamePanel(600, 600, CONNECT_FOUR_STYLE);
 
     public ConnectFour(){
-        initializePlayers();
+        super(new Player("Player1", YELLOW), new Player("Player2", RED));
 
         Text title = new Text("Connect 4", new Vector2(345, 100), 25, CONNECT_FOUR_STYLE.getOutline());
 
@@ -49,26 +46,8 @@ public class ConnectFour implements IApp, IGame {
                         .outline(new Color(15, 40, 110))    // darker blue edge
                         .build());
 
-        gamePanel.include(board, title, player1, player2);
-    }
-
-    private void initializePlayers(Style player1Style, Style player2Style){
-        player1 = new Player("Player1", player1Style );
-        player2 = new Player("Player2", player2Style );
-
-        player1.setIconPosition(Vector3.at(15, 15));
-        player2.setIconPosition(Vector3.at(15, 45));
-        player1.setIconSize(20);
-        player2.setIconSize(20);
-
-        isPlayerOneTurn = true; // Black moves first
-        player1.startTurn();
-        player1.setFocus(true);
-        player2.setFocus(false);
-    }
-
-    private void initializePlayers(){
-        initializePlayers(YELLOW, RED);
+        addPlayersToPanel(gamePanel);
+        gamePanel.include(board, title);
     }
 
 
@@ -79,39 +58,5 @@ public class ConnectFour implements IApp, IGame {
     @Override
     public JPanel getJPanel() {
         return gamePanel;
-    }
-
-
-    //IGame methods
-    @Override
-    public Player getPlayer1() {
-        return player1;
-    }
-
-    @Override
-    public Player getPlayer2() {
-        return player2;
-    }
-
-    @Override
-    public Player getCurrentPlayer() {
-        return isPlayerOneTurn ? player1 : player2;
-    }
-
-    @Override
-    public void nextTurn() {
-        isPlayerOneTurn = !isPlayerOneTurn;
-
-        if(isPlayerOneTurn){
-            player2.endTurn();
-            player1.startTurn();
-        }
-        else{
-            player1.endTurn();
-            player2.startTurn();
-        }
-
-        player1.setFocus(isPlayerOneTurn);
-        player2.setFocus(!isPlayerOneTurn);
     }
 }

@@ -9,7 +9,7 @@ import vector.Vector3;
 import javax.swing.*;
 import java.awt.*;
 
-public class Mancala implements IApp, IGame {
+public class Mancala extends TurnBasedGame implements IApp {
     private static final Style mancalaStyle = Style.builder()
             .fill(new Color(25, 40, 35))
             .outline(new Color(48, 91, 41)).build();
@@ -19,11 +19,15 @@ public class Mancala implements IApp, IGame {
 
 
     private MancalaBoard board; // Step defs for this
-    private Player player1, player2;
-    private boolean isPlayerOneTurn;
 
     public Mancala() { // Players will be inputed here
-        initializePlayerData();
+        super(new Player("John", Style.builder()
+                .fill(new Color(82, 155, 41))
+                .brightOutline().build()),
+              new Player("Mike", Style.builder()
+                .fill(new Color(152, 65, 131))
+                .brightOutline()
+                .build()));
 
         board = new MancalaBoard(this, Vector3.at(130, 200), 60, GridStyle.builder()
                 .fill(new Color(82, 55, 41))
@@ -33,7 +37,8 @@ public class Mancala implements IApp, IGame {
 
         populateBoard(board);
 
-        gamePanel.include(board, player1, player2);
+        addPlayersToPanel(gamePanel);
+        gamePanel.include(board);
     }
 
     private void populateBoard(MancalaBoard board) {
@@ -73,27 +78,6 @@ public class Mancala implements IApp, IGame {
                 .build());
     }
 
-    public void initializePlayerData() {
-        player1 = new Player("John", Style.builder()
-                .fill(new Color(82, 155, 41))
-                .brightOutline().build());
-        player2 = new Player("Mike", Style.builder()
-                .fill(new Color(152, 65, 131))
-                .brightOutline()
-                .build());
-
-        player1.setIconPosition(Vector3.at(15, 15));
-        player2.setIconPosition(Vector3.at(15, 45));
-        player1.setIconSize(20);
-        player2.setIconSize(20);
-
-        isPlayerOneTurn = true;
-        player1.setFocus(isPlayerOneTurn);
-        player2.setFocus(!isPlayerOneTurn);
-
-    }
-
-
     public JPanel getJPanel() {
         return gamePanel;
     }
@@ -101,37 +85,6 @@ public class Mancala implements IApp, IGame {
     int i = 0;
     public void update() {
         i++;
-    }
-
-    @Override
-    public void nextTurn() {
-        isPlayerOneTurn = !isPlayerOneTurn;
-
-        if (isPlayerOneTurn) {
-            player2.endTurn();
-            player1.startTurn();
-        } else {
-            player1.endTurn();
-            player2.startTurn();
-        }
-
-        player1.setFocus(isPlayerOneTurn);
-        player2.setFocus(!isPlayerOneTurn);
-    }
-
-    @Override
-    public Player getPlayer1() {
-        return player1;
-    }
-
-    @Override
-    public Player getPlayer2() {
-        return player2;
-    }
-
-    @Override
-    public Player getCurrentPlayer() {
-        return isPlayerOneTurn ? player1 : player2;
     }
 }
 
