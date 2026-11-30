@@ -22,7 +22,7 @@ public class Launcher {
     public static void launchGame(IApp game) {
         openGameWindow(game);
 
-        Timer timer = new Timer(1, event -> {
+        Timer timer = new Timer(10, event -> {
             game.draw();
             game.update();
         });

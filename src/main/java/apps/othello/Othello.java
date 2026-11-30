@@ -27,6 +27,7 @@ public class Othello extends TurnBasedGame implements IApp {
     private Text gameMessage;
 
 
+    // public Othello(Player player1, Player player2) {
     public Othello() {
         super(new Player("", OthelloPiece.BLACK_PIECE_STYLE), new Player("", OthelloPiece.WHITE_PIECE_STYLE));
 
