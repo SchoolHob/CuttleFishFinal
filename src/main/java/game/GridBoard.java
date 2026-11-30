@@ -107,6 +107,13 @@ public abstract class GridBoard implements Drawable, Clickable {
         pieceInHandPos = new IntVector2(x, y);
     }
 
+    public void setPieceInHand(OwnedPiece pieceInHand) {
+        this.pieceInHand = pieceInHand;
+    }
+    public OwnedPiece getPieceInHand() {
+        return pieceInHand;
+    }
+
     public void onClick(float mouseX, float mouseY){
         int gap = grid.getCellSizeWithGap();
         // mouse offset from the first cell (skips the padding inside the border)

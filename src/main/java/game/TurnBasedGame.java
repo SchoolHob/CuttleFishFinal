@@ -58,4 +58,8 @@ public abstract class TurnBasedGame implements IGame {
         player1.setFocus(isPlayerOneTurn);
         player2.setFocus(!isPlayerOneTurn);
     }
+    @Override
+    public void updateGameMessage(String message) {
+        System.out.println("In-Game Message: " + message);
+    }
 }

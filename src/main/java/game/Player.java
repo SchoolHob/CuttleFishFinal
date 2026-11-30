@@ -21,9 +21,14 @@ public class Player implements Drawable {
     public Player(String name, Style style) {
         this.name = name;
         this.points = 0;
-        this.style = style;
-        this.icon = new StyledCircle(new Circle(10), style);
-        this.label = new Text(name, Vector2.ZERO, 16, style.getFill().brighter().brighter().brighter().brighter().darker());
+        this.style = Style.builder()
+                .fill(style.getFill())
+                .outline(minBrightness(style.getOutline(), 0.4f))
+                .build();
+
+        this.icon = new StyledCircle(new Circle(10), this.style);
+        this.label = new Text(name, Vector2.ZERO, 16,
+                minBrightness(style.getFill(), 0.8f));
     }
 
     public String getName() {
@@ -81,4 +86,11 @@ public class Player implements Drawable {
     }
 
     public boolean canInteract() {return true;}
+
+    private static Color minBrightness(Color color, float minimum) {
+        float[] hsb = Color.RGBtoHSB(
+                color.getRed(), color.getGreen(), color.getBlue(), null);
+
+        return Color.getHSBColor(hsb[0], hsb[1], Math.max(hsb[2], minimum));
+    }
 }

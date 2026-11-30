@@ -5,4 +5,5 @@ public interface IGame {
     Player getPlayer2();
     Player getCurrentPlayer();
     void nextTurn();
+    void updateGameMessage(String message);
 }

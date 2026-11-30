@@ -14,13 +14,15 @@ public class OthelloPiece extends OwnedPiece {
     public static OthelloPiece getNewBlack() { return new OthelloPiece(PLAYER_BLACK); }
     public static OthelloPiece getNewWhite() { return new OthelloPiece(PLAYER_WHITE); }
 
-    private final static Style BLACK_PIECE_STYLE = Style.builder()
+    public final static Style BLACK_PIECE_STYLE = Style.builder()
             .fill(new Color(11, 10, 11))
             .outline(new Color(15, 15, 15)).build();
-    private final static Style WHITE_PIECE_STYLE = Style.builder()
+    public final static Style WHITE_PIECE_STYLE = Style.builder()
             .fill(new Color(220, 220, 211))
             .outline(new Color(215, 215, 215)).build();
     private static final int SIZE = 32;
+    private static final int THICKNESS = 3;
+    public static int getThickness() { return THICKNESS * 2; }
 
 
     private boolean isWhite;
@@ -40,6 +42,16 @@ public class OthelloPiece extends OwnedPiece {
 
     private Style currentStyle() {
         return isWhite ? WHITE_PIECE_STYLE : BLACK_PIECE_STYLE;
+    }
+    private Style oppositeStyle() {
+        return isWhite ? BLACK_PIECE_STYLE : WHITE_PIECE_STYLE;
+    }
+
+    public void drawSideways(Graphics g) {
+        currentStyle().fill(g);
+        g.fillRect(getDrawPosition().intX(), getDrawPosition().intY(), THICKNESS, SIZE);
+        oppositeStyle().fill(g);
+        g.fillRect(getDrawPosition().intX()+THICKNESS, getDrawPosition().intY(), THICKNESS, SIZE);
     }
 
 

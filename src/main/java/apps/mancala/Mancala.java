@@ -4,6 +4,7 @@ import Styles.GridStyle;
 import Styles.Style;
 import apps.IApp;
 import game.*;
+import vector.Vector2;
 import vector.Vector3;
 
 import javax.swing.*;
@@ -29,7 +30,7 @@ public class Mancala extends TurnBasedGame implements IApp {
                 .brightOutline()
                 .build()));
 
-        board = new MancalaBoard(this, Vector3.at(130, 200), 60, GridStyle.builder()
+        board = new MancalaBoard(this, Vector2.at(130, 200), 60, GridStyle.builder()
                 .fill(new Color(82, 55, 41))
                 .secondaryFill(new Color(119, 70, 43))
                 .outline(new Color(58, 18, 23))

@@ -24,9 +24,9 @@ public class Vector3 implements Vector<Vector3> {
         return new Vector2(x, y);
     }
 
-    public int intx() {return (int) Math.round(x);}
-    public int inty() {return (int) Math.round(y);}
-    public int intz() {return (int) Math.round(z);}
+    public int intX() {return (int) Math.round(x);}
+    public int intY() {return (int) Math.round(y);}
+    public int intZ() {return (int) Math.round(z);}
 
 
     public Vector3(Vector3 v) { this(v.x, v.y, v.z); }

@@ -8,6 +8,7 @@ import input.Clickable;
 import input.MouseHandler;
 import primitive.Circle;
 import primitive.Drawable;
+import vector.Vector2;
 import vector.Vector3;
 
 import java.awt.Graphics;
@@ -20,7 +21,7 @@ public class MancalaBoard implements Drawable, Clickable {
     static Logger logger = Logger.getLogger(MancalaBoard.class.getName());
 
     private IGame gameState;
-    private Vector3 position;
+    private Vector2 position;
     private int width, height;
     private int pitSize;
     private static final int MARGIN = 10;
@@ -35,7 +36,7 @@ public class MancalaBoard implements Drawable, Clickable {
     private int nextPitIndex;
 
 
-    public MancalaBoard(IGame game, Vector3 position, int size, GridStyle boardStyle) {
+    public MancalaBoard(IGame game, Vector2 position, int size, GridStyle boardStyle) {
         this.gameState = game;
         this.pitSize = size;
         this.position = position;
@@ -241,9 +242,9 @@ public class MancalaBoard implements Drawable, Clickable {
     @Override
     public void draw(Graphics g) {
         boardStyle.secondaryFill(g);
-        g.fillRoundRect(position.intx(), position.inty(), width, height, MARGIN, MARGIN);
+        g.fillRoundRect(position.intX(), position.intY(), width, height, MARGIN, MARGIN);
         boardStyle.outline(g);
-        g.drawRoundRect(position.intx(), position.inty(), width, height, MARGIN, MARGIN);
+        g.drawRoundRect(position.intX(), position.intY(), width, height, MARGIN, MARGIN);
 
         for (int i = 0; i < 14; i++) {
             pitsAndStores[i].draw(g);

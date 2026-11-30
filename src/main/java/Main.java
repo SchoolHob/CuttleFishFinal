@@ -17,6 +17,6 @@ public class Main {
                 "[%4$s] %5$s%n"
         );
 
-        Launcher.launchGame(new Menu());
+        Launcher.launchGame(new Othello());
     }
 }

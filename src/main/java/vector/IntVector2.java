@@ -1,7 +1,7 @@
 package vector;
 
 
-public class IntVector2 {
+public class IntVector2{
     public final int x, y;
 
     public IntVector2 (int x, int y) {
@@ -17,5 +17,6 @@ public class IntVector2 {
     public IntVector2 copy() {
         return new IntVector2(this);
     }
+    public Vector2 toDecimal() { return new Vector2(x,y); }
 
 }
