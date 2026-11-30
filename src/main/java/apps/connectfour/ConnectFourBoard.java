@@ -33,6 +33,7 @@ public class ConnectFourBoard extends GridBoard {
     public ConnectFourBoard(IGame game, int rows, int cols, Vector2 position, int size, GridStyle gridStyle) {
         super(rows, cols, position, size, gridStyle);
         this.gameState = game;
+        pieceInHand = makeDisc(gameState.getCurrentPlayer());
     }
 
     public ConnectFourBoard(IGame game, Vector2 position, int size, GridStyle gridStyle) {
@@ -41,35 +42,7 @@ public class ConnectFourBoard extends GridBoard {
 
     @Override
     protected void onTileClicked(int x, int y) {
-        if (isGameOver() || !gameState.getCurrentPlayer().canInteract()) {
-            return;
-        }
-
-        int row = getLowestOpenRow(x);
-        if (row == -1) {
-            //logger.log(Level.WARNING, "Column " + x + " is full.");
-            return;
-        }
-
-        Player mover = gameState.getCurrentPlayer();
-        placePiece(pieceInHand, x, row);
-        pieceInHand = null;
-        movesMade++;
-
-        if (isWinningMove(x, row, mover)) {
-            winner = mover;
-            //logger.log(Level.INFO, mover.getName() + " wins!");
-            return;
-        }
-
-        if (movesMade == rows * cols) {
-            isDraw = true;
-            //logger.log(Level.INFO, "It's a draw!");
-            return;
-        }
-
-        gameState.nextTurn();
-        pieceInHand = makeDisc(gameState.getCurrentPlayer());
+        dropPiece(x);
     }
 
     public boolean isGameOver() { return winner != null || isDraw; }
@@ -84,6 +57,38 @@ public class ConnectFourBoard extends GridBoard {
         }
 
         return -1;
+    }
+
+    public void dropPiece(int column){
+        if (isGameOver() || !gameState.getCurrentPlayer().canInteract()) {
+            return;
+        }
+
+        int row = getLowestOpenRow(column);
+        if (row == -1) {
+            //logger.log(Level.WARNING, "Column " + x + " is full.");
+            return;
+        }
+
+        Player mover = gameState.getCurrentPlayer();
+        placePiece(pieceInHand, column, row);
+        pieceInHand = null;
+        movesMade++;
+
+        if (isWinningMove(column, row, mover)) {
+            winner = mover;
+            //logger.log(Level.INFO, mover.getName() + " wins!");
+            return;
+        }
+
+        if (movesMade == rows * cols) {
+            isDraw = true;
+            //logger.log(Level.INFO, "It's a draw!");
+            return;
+        }
+
+        gameState.nextTurn();
+        pieceInHand = makeDisc(gameState.getCurrentPlayer());
     }
 
     private boolean isWinningMove(int x, int y, Player owner) {
