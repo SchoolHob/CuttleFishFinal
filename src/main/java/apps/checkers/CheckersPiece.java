@@ -41,11 +41,10 @@ public class CheckersPiece extends OwnedPiece {
 
     //Down = positive direction, up = negative direction
     //Returns -1 if is player 1 to make sure
-    public int getForwardDirection() { return isPlayer1 ? 1 : -1; }
+    public int getForwardDirection() { return isPlayer1 ? -1 : 1; }
 
 
     //Check whether the given move is a valid move
-    //TODO: Add Multiple jump implementation and Check for King Pieces
     @Override
     public boolean canMove(int deltaX, int deltaY) {
         if (deltaX == 0 && deltaY == 0) {return true;}
@@ -57,7 +56,6 @@ public class CheckersPiece extends OwnedPiece {
         return diagonal && stepOrJump && (forward || isKing());
 
     }
-
 
     //Updated draw to add indicator that piece is a king
     @Override

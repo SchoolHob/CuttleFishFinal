@@ -26,9 +26,12 @@ public class CheckersBoard extends GridBoard {
         this(game, DEFAULT_ROWS_COLS.x, DEFAULT_ROWS_COLS.y, position, size, gridStyle);
     }
 
-    //Control game logic
     @Override
     protected void onTileClicked(int x, int y) {
+        selectSquare(x, y);
+    }
+
+    public void selectSquare(int x, int y){
         //Make sure game is not over
         if (isGameOver()) {
             return;
@@ -68,8 +71,8 @@ public class CheckersBoard extends GridBoard {
 
         // Jump logic
         if (isJump) {
-            removePiece((fromX + x) / 2, (fromY + y) / 2); // the jumped piece
-            piece.getOwner().givePoints(1);                // show captures next to the player's name
+            removePiece((fromX + x) / 2, (fromY + y) / 2);
+            piece.getOwner().givePoints(1);
         }
 
         //Actually move the piece
@@ -82,8 +85,6 @@ public class CheckersBoard extends GridBoard {
             placedPiece.crownPiece();
         }
 
-        //TODO: Double jump Logic
-
         jumpAvailable = false;
         Player last_player = gameState.getCurrentPlayer();
         gameState.nextTurn();
@@ -95,7 +96,8 @@ public class CheckersBoard extends GridBoard {
 
     }
 
-    private boolean isGameOver(){ return winner != null; }
+    public Player getWinner(){ return winner; }
+    public boolean isGameOver(){ return winner != null; }
 
     // void tryPickUp checks to make sure piece is a jump if possible, owned by the right player
     //Picks up piece if the checks are passed
