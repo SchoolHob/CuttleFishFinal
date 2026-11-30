@@ -146,7 +146,7 @@ public class MancalaBoard implements Drawable, Clickable {
                     placePiece(marble, currentPlayerStoreIndex);
                 }
                 placePiece(dropNextMarbleFromHand(), getCurrentPlayersStoreIndex());
-
+                gameState.nextTurn();
                 return true;
             }
 

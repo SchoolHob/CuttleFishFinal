@@ -8,10 +8,12 @@ import java.awt.*;
 
 public class StyledRectangle extends Rectangle {
     private Style style;
+    private int roundness;
 
     public StyledRectangle(Vector3 xyz, Vector2 wh, Style style) {
         super(xyz, wh);
         this.style = style;
+        roundness = 0;
     }
 
     public StyledRectangle(Rectangle rect, Style style) {
@@ -29,13 +31,16 @@ public class StyledRectangle extends Rectangle {
     public void setStyle(Style style) {
         this.style = style;
     }
+    public void setRoundness(int roundness) {
+        this.roundness = roundness;
+    }
 
     @Override
     public void draw(Graphics g) {
         style.fill(g);
-        g.fillRect((int) position.x, (int) position.y, (int) size.x, (int) size.y);
+        g.fillRoundRect((int) position.x, (int) position.y, (int) size.x, (int) size.y,  roundness, roundness);
 
         style.outline(g);
-        g.drawRect((int) position.x, (int) position.y, (int) size.x, (int) size.y);
+        g.drawRoundRect((int) position.x, (int) position.y, (int) size.x, (int) size.y,  roundness, roundness);
     }
 }

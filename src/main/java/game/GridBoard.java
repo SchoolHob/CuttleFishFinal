@@ -88,6 +88,7 @@ public abstract class GridBoard implements Drawable, Clickable {
     }
 
     public OwnedPiece getPiece(int x, int y) {
+        if (x < 0 || y < 0 || x >= cols || y >= rows) { return null; }
         return pieces[x][y];
     }
     public OwnedPiece removePiece(int x, int y) {

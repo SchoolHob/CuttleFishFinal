@@ -19,7 +19,7 @@ public class Othello extends TurnBasedGame implements IApp {
             .fill(new Color(28, 29, 47))
             .outline(new Color(42, 40, 91)).build();
     private static final Style TEXT_STYLE = Style.builder()
-            .fill(new Color(46, 44, 100))
+            .fill(new Color(63, 60, 138))
             .outline(new Color(138, 137, 215)).build();
 
     private final GamePanel gamePanel = new GamePanel(600, 600, OTHELLO_STYLE);
@@ -33,7 +33,7 @@ public class Othello extends TurnBasedGame implements IApp {
         OthelloPiece.setPlayerBlack(getPlayer1());
         OthelloPiece.setPlayerWhite(getPlayer2());
 
-        othelloBoard = new OthelloBoard(this, Vector2.at(230, 80),
+        othelloBoard = new OthelloBoard(this, 30, Vector2.at(230, 80),
                 35,
                 GridStyle.builder()
                         .fill(new Color(55, 122, 49))
@@ -45,13 +45,14 @@ public class Othello extends TurnBasedGame implements IApp {
                         .build());
 
 
-        othelloBoard.placePiece(OthelloPiece.getNewBlack(), 3, 3);
-        othelloBoard.placePiece(OthelloPiece.getNewBlack(), 4, 4);
-        othelloBoard.placePiece(OthelloPiece.getNewWhite(), 3, 4);
-        othelloBoard.placePiece(OthelloPiece.getNewWhite(), 4, 3);
+        othelloBoard.placePiece(OthelloPiece.getNewBlack(), 3, 4);
+        othelloBoard.placePiece(OthelloPiece.getNewBlack(), 4, 3);
+        othelloBoard.placePiece(OthelloPiece.getNewWhite(), 3, 3);
+        othelloBoard.placePiece(OthelloPiece.getNewWhite(), 4, 4);
+
 
         Text title = new Text("Othello", new Vector2(375, 50), 25, TEXT_STYLE.getFill());
-        gameMessage = new Text("", new Vector2(230, 550), 18, TEXT_STYLE.getOutline());
+        gameMessage = new Text("", new Vector2(230, 550), 15, TEXT_STYLE.getOutline());
 
         addPlayersToPanel(gamePanel);
         gamePanel.include(othelloBoard, title, gameMessage);

@@ -40,6 +40,8 @@ public class OthelloPiece extends OwnedPiece {
         setStyle(currentStyle());
     }
 
+    public boolean isWhite() { return isWhite; }
+
     private Style currentStyle() {
         return isWhite ? WHITE_PIECE_STYLE : BLACK_PIECE_STYLE;
     }
