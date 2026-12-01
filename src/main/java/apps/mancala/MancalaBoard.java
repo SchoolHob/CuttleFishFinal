@@ -258,4 +258,8 @@ public class MancalaBoard implements Drawable, Clickable {
             marble.drawWithOffset(g, MouseHandler.getInstance().getMousePosition());
         }
     }
+
+    public int getMarbleCount(int index) {
+        return marbles[index].size();
+    }
 }
