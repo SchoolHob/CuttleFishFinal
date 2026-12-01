@@ -77,17 +77,16 @@ public class OthelloBoard extends GridBoard {
         selectSquare(x, y);
     }
 
-    public void selectSquare(int x, int y){
+    public boolean selectSquare(int x, int y){
         logger.log(Level.INFO, "onTileClicked(" + x + "," + y + ")");
 
         if (getPieceInHand() == null) {
             addCurrentPlayerPiecetoHand();
-            return;
         }
 
         if (getPiece(x, y) != null) {
             gameState.updateGameMessage("place a piece on an empty square on the board");
-            return;
+            return false;
         }
         gameState.updateGameMessage("");
 
@@ -100,7 +99,7 @@ public class OthelloBoard extends GridBoard {
 
         if (wonMaterial.isEmpty()) {
             gameState.updateGameMessage("invalid placement, you must sandwich at least one piece of the opposite color");
-            return;
+            return false;
         }
         for (OthelloPiece wonPiece : wonMaterial) {
             wonPiece.flip();
@@ -115,6 +114,7 @@ public class OthelloBoard extends GridBoard {
         placePieceWithHand(x, y);
         // flip wonMaterial
         gameState.nextTurn();
+        return true;
     }
 
     // Assumes current player is placing the piece
