@@ -50,9 +50,9 @@ public class Checkers extends TurnBasedGame implements IApp {
             for (int c = 0; c < 8; c++) {
                 if ((r + c) % 2 != 0) {
                     if (r < 3) { //Creates player 2 as the top 3 rows
-                        board.placePiece(new CheckersPiece(getPlayer2(), true), c, r);
+                        board.placePiece(new CheckersPiece(getPlayer2(), false), c, r);
                     } else if (r >= 5) {
-                        board.placePiece(new CheckersPiece(getPlayer1(), false), c, r);
+                        board.placePiece(new CheckersPiece(getPlayer1(), true), c, r);
                     }
                 }
             }
