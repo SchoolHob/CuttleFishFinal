@@ -51,7 +51,7 @@ public class OthelloBoard extends GridBoard {
             {-1, -1}
     };
 
-    OthelloBoard(IGame game, int peiceCount, Vector2 position, int cellSize, GridStyle gridStyle) {
+    public OthelloBoard(IGame game, int peiceCount, Vector2 position, int cellSize, GridStyle gridStyle) {
         this.gameState = game;
         int margin = (int)(cellSize * (1.0 + BORDER_MARGIN));
         super(position.add(Vector2.at(margin, margin + cellSize)), cellSize, gridStyle);
@@ -74,6 +74,10 @@ public class OthelloBoard extends GridBoard {
 
     @Override
     protected void onTileClicked(int x, int y) {
+        selectSquare(x, y);
+    }
+
+    public void selectSquare(int x, int y){
         logger.log(Level.INFO, "onTileClicked(" + x + "," + y + ")");
 
         if (getPieceInHand() == null) {
@@ -124,17 +128,22 @@ public class OthelloBoard extends GridBoard {
             mY = directions[d][1];
             potentialMaterial.clear();
 
-            for (int i = 1; i < 8; i++) {
-                OthelloPiece nextPiece = (OthelloPiece) getPiece(x + i*mX, y + i*mY);
-                if (nextPiece == null)
-                    break;
-
+            int cx = x + mX;
+            int cy = y + mY;
+            while (isOnBoard(cx, cy)) {
+                OthelloPiece nextPiece = (OthelloPiece) getPiece(cx, cy);
+                if (nextPiece == null) {
+                    break;                                   // gap: nothing sandwiched this way
+                }
                 if (nextPiece.getOwner() != gameState.getCurrentPlayer()) {
-                    potentialMaterial.add(nextPiece);
+                    potentialMaterial.add(nextPiece);         // opponent piece: might be sandwiched
                 } else {
-                    wonMaterial.addAll(potentialMaterial);
+                    wonMaterial.addAll(potentialMaterial);    // own piece closes the line: keep them
                     break;
                 }
+
+                cx += mX;
+                cy += mY;
             }
         }
 
@@ -178,9 +187,9 @@ public class OthelloBoard extends GridBoard {
     }
 
 
-    private void passTurn() {
-        for (int x = 0; x < 8; x++) {
-            for (int y = 0; y < 8; y++) {
+    public void passTurn() {
+        for (int x = 0; x < cols; x++) {
+            for (int y = 0; y < rows; y++) {
                 if (getPiece(x, y) == null) {
                     if (!checkMove(x, y).isEmpty()) { // IF there IS a valid move
                         gameState.updateGameMessage("cannot pass turn while there is a valid move available");
@@ -254,5 +263,9 @@ public class OthelloBoard extends GridBoard {
             return;
         }
         super.onClick(mouseX, mouseY);
+    }
+
+    private boolean isOnBoard(int x, int y) {
+        return x >= 0 && x < cols && y >= 0 && y < rows;
     }
 }
