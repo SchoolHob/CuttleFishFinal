@@ -21,14 +21,8 @@ public class Mancala extends TurnBasedGame implements IApp {
 
     private MancalaBoard board; // Step defs for this
 
-    public Mancala() { // Players will be inputed here
-        super(new Player("John", Style.builder()
-                .fill(new Color(82, 155, 41))
-                .brightOutline().build()),
-              new Player("Mike", Style.builder()
-                .fill(new Color(152, 65, 131))
-                .brightOutline()
-                .build()));
+    public Mancala(Player player1, Player player2 ) {
+        super(player1, player2);
 
         board = new MancalaBoard(this, Vector2.at(130, 200), 60, GridStyle.builder()
                 .fill(new Color(82, 55, 41))

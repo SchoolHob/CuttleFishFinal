@@ -24,12 +24,12 @@ public class Checkers extends TurnBasedGame implements IApp {
     private CheckersBoard board;
 
     //Game Setup
-    public Checkers() {
-        super(new Player("Black", Style.builder()
+    public Checkers(Player playerOne, Player playerTwo) {
+        super(new Player(playerOne.getName(), Style.builder()
                         .fill(CheckersPiece.BLACK.getFill())
                         .brightOutline()
                         .build()),
-              new Player("Red", Style.builder()
+              new Player(playerTwo.getName(), Style.builder()
                         .fill(CheckersPiece.RED.getFill())
                         .brightOutline()
                         .build()));

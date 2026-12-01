@@ -32,8 +32,8 @@ public class ConnectFour extends TurnBasedGame implements IApp {
 
     private final GamePanel gamePanel = new GamePanel(600, 600, CONNECT_FOUR_STYLE);
 
-    public ConnectFour(){
-        super(new Player("Player1", YELLOW), new Player("Player2", RED));
+    public ConnectFour(Player player1, Player player2) {
+        super(new Player(player1.getName(), YELLOW), new Player(player2.getName(), RED));
 
         Text title = new Text("Connect 4", new Vector2(345, 100), 25, CONNECT_FOUR_STYLE.getOutline());
 

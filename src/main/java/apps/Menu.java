@@ -5,6 +5,7 @@ import apps.checkers.Checkers;
 import apps.connectfour.ConnectFour;
 import apps.mancala.Mancala;
 import apps.othello.Othello;
+import game.GameLibrary;
 import game.GamePanel;
 import input.Clickable;
 import primitive.Drawable;
@@ -31,12 +32,13 @@ public class Menu implements IApp, Drawable, Clickable {
     private static final int BUTTON_GAP = 20;
 
     // Same index = same button, like pitsAndStores[] and marbles[] in MancalaBoard
-    private final String[] names = {"Checkers", "Connect 4", "Mancala", "Othello"};
+    private final String[] names = {"Checkers", "Connect 4", "Mancala", "Othello", "Player Config"};
     private final Runnable[] actions = {
-            () -> Launcher.launchGame(new Checkers()),
-            () -> Launcher.launchGame(new ConnectFour()),
-            () -> Launcher.launchGame(new Mancala()),
-            () -> Launcher.launchGame(new Othello())
+            () -> Launcher.launchGame(GameLibrary.getInstance().getCheckers()),
+            () -> Launcher.launchGame(GameLibrary.getInstance().getConnectFour()),
+            () -> Launcher.launchGame(GameLibrary.getInstance().getMancala()),
+            () -> Launcher.launchGame(GameLibrary.getInstance().getOthello()),
+            () -> Launcher.launchGame(GameLibrary.getInstance().getPlayerSettings())
     };
     private final Rectangle[] buttons = new Rectangle[names.length];
     private final Text[] labels = new Text[names.length];
